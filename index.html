@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Orataur French A1 – Semaine 3 – Devoir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#5B21B6;--purple-hover:#7C3AED;--purple-pale:#EDE9FE;--purple-mid:#8B5CF6;
+  --gold:#F59E0B;--gold-light:#FDE68A;--gold-dark:#D97706;
+  --navy:#1E1B4B;--navy-mid:#312E81;
+  --white:#FFFFFF;--off:#F9F8FF;
+  --g100:#F3F4F6;--g200:#E5E7EB;--g500:#6B7280;--g700:#374151;
+  --green:#16a34a;--green-bg:#dcfce7;
+  --red:#dc2626;--red-bg:#fee2e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--g100);color:var(--navy);min-height:100vh;font-size:16px}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 50%,var(--purple) 100%);position:sticky;top:0;z-index:200;box-shadow:0 4px 24px rgba(30,27,75,.5)}
+.hdr-inner{max-width:980px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hdr-brand{}
+.hdr-logo{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;letter-spacing:3px;color:#fff;line-height:1}
+.hdr-logo em{color:var(--gold);font-style:normal}
+.hdr-sub{font-size:.7rem;color:rgba(255,255,255,.6);letter-spacing:.5px;margin-top:3px}
+.score-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 18px;text-align:center;min-width:130px;backdrop-filter:blur(8px)}
+.score-lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.65);margin-bottom:4px}
+.score-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold);line-height:1}
+.bar-wrap{background:rgba(255,255,255,.2);border-radius:4px;height:4px;margin-top:6px;overflow:hidden}
+.bar-fill{height:100%;background:var(--gold);border-radius:4px;width:0%;transition:width .5s ease}
+.tts-off-notice{display:none;background:var(--red-bg);color:var(--red);font-size:.78rem;padding:6px 12px;border-radius:6px;margin:0 24px 0 0}
+
+/* ── TAB NAV ── */
+.tab-nav-wrap{background:var(--navy);border-bottom:3px solid var(--gold);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab-nav{max-width:980px;margin:0 auto;display:flex}
+.tab-btn{background:none;border:none;color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;padding:13px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;letter-spacing:.2px}
+.tab-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.chk{color:var(--gold);margin-left:3px;display:none}
+.tab-btn.done .chk{display:inline}
+
+/* ── MAIN ── */
+.main{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+.act-panel{display:none;animation:fadeIn .3s ease}
+.act-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── ACTIVITY HEADER ── */
+.act-tag{display:inline-flex;align-items:center;gap:5px;background:var(--purple-pale);color:var(--purple);font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:10px}
+.act-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--navy);margin-bottom:7px;line-height:1.2}
+.act-sub{font-family:'Source Serif 4',serif;font-size:.95rem;color:var(--g500);line-height:1.6;margin-bottom:24px}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:20px;box-shadow:0 2px 14px rgba(30,27,75,.07);border:1px solid var(--g200)}
+.card-ttl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--purple);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--purple-pale)}
+
+/* ── CHARACTER / PROFILE CARDS ── */
+.char-card{background:linear-gradient(135deg,var(--navy),var(--purple));border-radius:16px;padding:20px 22px;color:#fff;margin-bottom:22px;display:flex;gap:18px;align-items:flex-start}
+.char-avatar{width:65px;height:65px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.9rem;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.char-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:7px}
+.char-list{list-style:none;font-size:.84rem;line-height:1.9;color:rgba(255,255,255,.9)}
+.char-list li::before{content:'▸ ';color:var(--gold)}
+
+/* ── HINT BOX ── */
+.hint{background:linear-gradient(135deg,#FFF7ED,#FFFBEB);border:1px solid var(--gold-light);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:.85rem;color:var(--navy);line-height:1.6}
+.hint strong{color:var(--gold-dark)}
+
+/* ── TTS BUTTON ── */
+.tts{display:inline-flex;align-items:center;gap:4px;background:var(--purple-pale);color:var(--purple);border:1px solid rgba(91,33,182,.2);border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;margin-left:6px;vertical-align:middle}
+.tts:hover{background:var(--purple);color:#fff}
+.tts.playing{background:var(--purple);color:#fff;animation:pulse 1s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+.tts.off{opacity:.35;pointer-events:none;cursor:not-allowed}
+
+/* ── Q ROWS ── */
+.q-row{background:var(--off);border:1px solid var(--g200);border-radius:10px;padding:15px 17px;margin-bottom:12px}
+.q-label{font-family:'Source Serif 4',serif;font-size:.93rem;font-weight:600;color:var(--navy);line-height:1.55;margin-bottom:9px;display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.q-num{background:var(--purple);color:#fff;font-size:.7rem;font-weight:700;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ans-in{width:100%;padding:9px 13px;border:2px solid var(--g200);border-radius:8px;font-family:'Source Serif 4',serif;font-size:.93rem;color:var(--navy);background:#fff;transition:border-color .2s}
+.ans-in:focus{outline:none;border-color:var(--purple)}
+.ans-in.ok{border-color:var(--green);background:var(--green-bg)}
+.ans-in.bad{border-color:var(--red);background:var(--red-bg)}
+.fb{font-size:.8rem;margin-top:6px;padding:4px 10px;border-radius:6px;display:none}
+.fb.ok{background:var(--green-bg);color:var(--green);display:block}
+.fb.bad{background:var(--red-bg);color:var(--red);display:block}
+
+/* ── BTN ROW ── */
+.btn-row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.btn-v{background:var(--purple);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px}
+.btn-v:hover{background:var(--purple-hover);transform:translateY(-1px)}
+.btn-r{background:#fff;color:var(--g700);border:2px solid var(--g200);border-radius:10px;padding:11px 22px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-r:hover{border-color:var(--purple);color:var(--purple)}
+.score-disp{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--purple);background:var(--purple-pale);padding:9px 16px;border-radius:10px;display:none}
+
+/* ── VF ── */
+.vf-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:11px;padding:13px 15px;background:var(--off);border-radius:10px;border:1px solid var(--g200);transition:all .2s}
+.vf-txt{font-family:'Source Serif 4',serif;font-size:.9rem;color:var(--navy);flex:1;line-height:1.5;padding-top:3px}
+.vf-btns{display:flex;gap:7px;flex-shrink:0}
+.vf-btn{padding:5px 14px;border-radius:8px;font-size:.8rem;font-weight:700;border:2px solid;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.vf-btn.v-btn{border-color:var(--green);color:var(--green);background:#fff}
+.vf-btn.f-btn{border-color:var(--red);color:var(--red);background:#fff}
+.vf-btn.v-btn.sel{background:var(--green);color:#fff}
+.vf-btn.f-btn.sel{background:var(--red);color:#fff}
+.vf-row.row-ok{background:var(--green-bg);border-color:var(--green)}
+.vf-row.row-bad{background:var(--red-bg);border-color:var(--red)}
+
+/* ── REF PROFILES ── */
+.ref-wrap{background:linear-gradient(135deg,#f8f7ff,#eef2ff);border:2px solid var(--purple-pale);border-radius:14px;padding:18px 20px;margin-bottom:22px}
+.ref-title{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--purple);margin-bottom:14px}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.profile{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--g200);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.prof-hdr{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.prof-flag{font-size:1.4rem}
+.prof-name{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--navy)}
+.prof-country{font-size:.72rem;color:var(--g500)}
+.prof-det{font-size:.78rem;color:var(--g700);line-height:1.85}
+
+/* ── MATCHING ── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-col-hdr{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--g500);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--g200);text-align:center}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.m-item{background:#fff;border:2px solid var(--g200);border-radius:10px;padding:12px 14px;cursor:pointer;font-family:'Source Serif 4',serif;font-size:.88rem;color:var(--navy);transition:all .2s;text-align:center;user-select:none;line-height:1.3}
+.m-item:hover:not(.m-done):not(.m-err){border-color:var(--purple);background:var(--purple-pale)}
+.m-item.m-sel{border-color:var(--gold);background:#FFFBEB;box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+.m-item.m-done{border-color:var(--green);background:var(--green-bg);color:var(--green);cursor:default;font-weight:600}
+.m-item.m-err{border-color:var(--red);background:var(--red-bg);animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ── NARRATIVE / GAP FILL ── */
+.narrative{font-family:'Source Serif 4',serif;font-size:.97rem;line-height:2.4;color:var(--navy);background:#fff;border-radius:14px;padding:22px 26px;border:1px solid var(--g200);margin-bottom:18px}
+.narrative p{margin-bottom:.6em}
+.gap-sel{border:2px solid var(--purple);border-radius:6px;padding:2px 22px 2px 7px;font-family:'Source Serif 4',serif;font-size:.93rem;color:var(--purple);background:var(--purple-pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235B21B6'/%3E%3C/svg%3E") no-repeat right 6px center;-webkit-appearance:none;appearance:none;cursor:pointer;vertical-align:middle}
+.gap-sel.ok{border-color:var(--green);background-color:var(--green-bg);color:var(--green)}
+.gap-sel.bad{border-color:var(--red);background-color:var(--red-bg);color:var(--red)}
+.gap-in{border:2px solid var(--purple);border-radius:6px;padding:2px 9px;font-family:'Source Serif 4',serif;font-size:.93rem;color:var(--navy);background:var(--purple-pale);width:130px;display:inline-block;vertical-align:middle}
+.gap-in:focus{outline:none;border-color:var(--gold)}
+.gap-in.ok{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.gap-in.bad{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+
+/* ── DETECTIVE ── */
+.det-row{background:var(--off);border:1px solid var(--g200);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.det-sent{font-family:'Source Serif 4',serif;font-size:.93rem;color:var(--navy);margin-bottom:10px;line-height:1.6}
+.det-err{color:var(--red);text-decoration:underline wavy var(--red);font-weight:700}
+.corr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.corr-lbl{font-size:.75rem;font-weight:700;color:var(--g500)}
+.corr-in{border:2px solid var(--g200);border-radius:7px;padding:6px 12px;font-family:'Source Serif 4',serif;font-size:.88rem;color:var(--navy);background:#fff;width:200px;transition:border-color .2s}
+.corr-in:focus{outline:none;border-color:var(--purple)}
+.corr-in.ok{border-color:var(--green);background:var(--green-bg)}
+.corr-in.bad{border-color:var(--red);background:var(--red-bg)}
+
+/* ── WRITING / RUBRIC ── */
+.id-card{background:#fff;border:2px solid var(--purple);border-radius:14px;padding:18px 22px;margin-bottom:20px;display:flex;gap:18px;align-items:flex-start}
+.id-ava{width:58px;height:58px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.id-name{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:6px}
+.id-det{font-size:.82rem;color:var(--g700);line-height:1.85}
+.w-section{margin-bottom:20px}
+.w-lbl{font-size:.78rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.w-prompt{font-family:'Source Serif 4',serif;font-size:.88rem;color:var(--g700);margin-bottom:8px;line-height:1.6}
+.w-area{width:100%;min-height:110px;border:2px solid var(--g200);border-radius:10px;padding:11px 14px;font-family:'Source Serif 4',serif;font-size:.93rem;color:var(--navy);resize:vertical;line-height:1.7;transition:border-color .2s}
+.w-area:focus{outline:none;border-color:var(--purple)}
+.rubric{background:var(--off);border-radius:14px;padding:18px 20px;border:1px solid var(--g200);margin-top:18px}
+.rub-ttl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);margin-bottom:13px}
+.rub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-bottom:14px}
+.rub-tile{background:#fff;border:2px solid var(--g200);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:.8rem;color:var(--g700);transition:all .2s;display:flex;align-items:flex-start;gap:8px;user-select:none;line-height:1.4}
+.rub-tile:hover{border-color:var(--purple);background:var(--purple-pale)}
+.rub-tile.chked{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.rub-ico{width:17px;height:17px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:1px}
+.rub-tile.chked .rub-ico::after{content:'✓'}
+.rub-score-row{display:flex;align-items:center;gap:14px}
+.rub-num{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--purple);min-width:55px}
+.rub-bar-wrap{flex:1;background:var(--g200);border-radius:6px;height:9px;overflow:hidden}
+.rub-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:6px;width:0%;transition:width .4s ease}
+.rub-msg{font-size:.82rem;color:var(--purple);font-style:italic;margin-top:7px;min-height:1.2em}
+
+/* ── NAV ── */
+.nav-row{display:flex;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:2px solid var(--g200)}
+.btn-nav{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:11px 24px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px}
+.btn-nav:hover:not(:disabled){background:var(--purple);transform:translateY(-1px)}
+.btn-nav:disabled{opacity:.28;cursor:not-allowed}
+
+/* ── SCENARIO DIALOGUE ── */
+.dlg-box{background:linear-gradient(135deg,var(--purple-pale),#f0eeff);border-radius:12px;padding:17px 20px;margin-bottom:14px;border:1px solid rgba(91,33,182,.15)}
+.dlg-who{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--purple);margin-bottom:3px}
+.dlg-line{font-family:'Source Serif 4',serif;font-size:.95rem;color:var(--navy);line-height:1.5}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;padding:18px 24px;font-size:.75rem;line-height:1.7}
+.footer strong{color:var(--gold);font-family:'Playfair Display',serif;font-size:.85rem}
+
+/* ── QUESTION ACTIVITY ── */
+.q-section-hdr{display:flex;align-items:center;gap:10px;margin:24px 0 14px}
+.q-section-badge{background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:1px;padding:4px 13px;border-radius:100px;white-space:nowrap}
+.q-section-line{flex:1;height:2px;background:var(--g200)}
+.stmt-box{background:linear-gradient(135deg,var(--navy-mid),var(--purple));border-radius:12px;padding:14px 18px;margin-bottom:11px}
+.stmt-lbl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.55);margin-bottom:4px}
+.stmt-txt{font-family:'Source Serif 4',serif;font-size:.97rem;color:#fff;line-height:1.55}
+.stmt-txt button.tts{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff}
+.stmt-txt button.tts:hover{background:rgba(255,255,255,.3)}
+.qf-row{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:16px 18px;margin-bottom:14px;transition:border-color .2s}
+.qf-row.row-ok{border-color:var(--green);background:var(--green-bg)}
+.qf-row.row-bad{border-color:var(--red);background:var(--red-bg)}
+.sit-card{background:linear-gradient(135deg,#f0eeff,var(--purple-pale));border:1px solid rgba(91,33,182,.18);border-radius:12px;padding:13px 16px;margin-bottom:11px;display:flex;align-items:flex-start;gap:12px}
+.sit-icon{font-size:1.6rem;flex-shrink:0;margin-top:2px}
+.sit-body{}
+.sit-ctx{font-size:.8rem;color:var(--g500);margin-bottom:5px;font-style:italic}
+.sit-kw{display:inline-flex;align-items:center;gap:5px;background:var(--navy);color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:100px}
+.mot-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.mot-btn{background:#fff;border:2px solid var(--g200);border-radius:8px;padding:6px 14px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--g700);cursor:pointer;transition:all .2s}
+.mot-btn:hover:not(.mot-selected):not(.mot-ok):not(.mot-bad){border-color:var(--purple);background:var(--purple-pale);color:var(--purple)}
+.mot-btn.mot-selected{border-color:var(--gold);background:#FFFBEB;color:var(--gold-dark)}
+.mot-btn.mot-ok{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.mot-btn.mot-bad{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .hdr-inner{flex-direction:column;align-items:flex-start;gap:10px}
+  .match-grid{grid-template-columns:1fr}
+  .tab-btn{padding:11px 9px;font-size:.68rem}
+  .act-title{font-size:1.35rem}
+  .char-card{flex-direction:column}
+  .profiles{grid-template-columns:1fr}
+  .id-card{flex-direction:column}
+  .narrative{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-brand">
+      <div class="hdr-logo">ORATAUR <em>A1</em></div>
+      <div class="hdr-sub">SEMAINE 3 &nbsp;·&nbsp; COURS 4 &amp; 5 &nbsp;·&nbsp; DEVOIR</div>
+    </div>
+    <span id="tts-notice" class="tts-off-notice">⚠ Synthèse vocale non disponible dans ce navigateur.</span>
+    <div class="score-box">
+      <div class="score-lbl">Score global</div>
+      <div class="score-val" id="global-score">0 / 0</div>
+      <div class="bar-wrap"><div class="bar-fill" id="global-bar"></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ TAB NAV ═══ -->
+<nav class="tab-nav-wrap">
+  <div class="tab-nav">
+    <button class="tab-btn active" data-panel="act1" onclick="switchTab('act1',this)">✈️ En situation !<span class="chk">✓</span></button>
+    <button class="tab-btn" data-panel="act2" onclick="switchTab('act2',this)">🌍 Vrai ou Faux<span class="chk">✓</span></button>
+    <button class="tab-btn" data-panel="act3" onclick="switchTab('act3',this)">🔍 Détective !<span class="chk">✓</span></button>
+    <button class="tab-btn" data-panel="act4" onclick="switchTab('act4',this)">❓ Poser des questions<span class="chk">✓</span></button>
+    <button class="tab-btn" data-panel="act5" onclick="switchTab('act5',this)">🗺️ Journal de voyage<span class="chk">✓</span></button>
+    <button class="tab-btn" data-panel="act6" onclick="switchTab('act6',this)">✍️ Production écrite<span class="chk">✓</span></button>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+<!-- ════════════════════════════════════
+     ACTIVITÉ 1 – EN SITUATION !
+════════════════════════════════════ -->
+<div class="act-panel active" id="act1">
+  <div class="act-tag">✈️ Activité 1</div>
+  <h1 class="act-title">En situation !</h1>
+  <p class="act-sub">Vous êtes au <strong>Centre Sportif de Montréal</strong>. La réceptionniste vous pose des questions pour votre inscription. Répondez <strong>en personnage</strong> en utilisant les informations sur votre carte.</p>
+
+  <!-- Character card -->
+  <div class="char-card">
+    <div class="char-avatar">🎾</div>
+    <div>
+      <div class="char-name">Votre personnage : Chen Wei</div>
+      <ul class="char-list">
+        <li>Nationalité : Canadienne (d'origine chinoise)</li>
+        <li>Âge : 28 ans &nbsp;|&nbsp; Né(e) en : <strong>1996</strong> → mille neuf cent quatre-vingt-seize</li>
+        <li>Loisirs préférés : faire du yoga 🧘, jouer au tennis 🎾, écouter de la musique 🎵</li>
+        <li>Le week-end : faire du vélo 🚴, regarder des films 🎬</li>
+        <li>Disponible le matin à partir de <strong>neuf heures</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hint">💡 <strong>Rappel :</strong> Utilisez <em>je m'appelle…, je suis né(e) en…, j'aime…, je fais du / de la…, je préfère…</em></div>
+
+  <!-- Q1 -->
+  <div class="q-row">
+    <div class="q-label">
+      <span class="q-num">1</span>
+      <span>
+        <div class="dlg-who">Réceptionniste</div>
+        <div class="dlg-line">Bonjour ! Comment vous appelez-vous ?
+          <button class="tts" onclick="speak('Bonjour ! Comment vous appelez-vous ?', this)">🔊 Écouter</button>
+        </div>
+      </span>
+    </div>
+    <input class="ans-in" id="a1q1" type="text" placeholder="Votre réponse en français…">
+    <div class="fb" id="a1q1-fb"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-row">
+    <div class="q-label">
+      <span class="q-num">2</span>
+      <span>
+        <div class="dlg-who">Réceptionniste</div>
+        <div class="dlg-line">Quelle est votre année de naissance ?
+          <button class="tts" onclick="speak('Quelle est votre année de naissance ?', this)">🔊 Écouter</button>
+        </div>
+      </span>
+    </div>
+    <input class="ans-in" id="a1q2" type="text" placeholder="Écrivez l'année en toutes lettres…">
+    <div class="fb" id="a1q2-fb"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-row">
+    <div class="q-label">
+      <span class="q-num">3</span>
+      <span>
+        <div class="dlg-who">Réceptionniste</div>
+        <div class="dlg-line">Quels sont vos loisirs préférés ?
+          <button class="tts" onclick="speak('Quels sont vos loisirs préférés ?', this)">🔊 Écouter</button>
+        </div>
+      </span>
+    </div>
+    <input class="ans-in" id="a1q3" type="text" placeholder="Mentionnez au moins 2 loisirs…">
+    <div class="fb" id="a1q3-fb"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-row">
+    <div class="q-label">
+      <span class="q-num">4</span>
+      <span>
+        <div class="dlg-who">Réceptionniste</div>
+        <div class="dlg-line">À quelle heure êtes-vous disponible le matin ?
+          <button class="tts" onclick="speak('À quelle heure êtes-vous disponible le matin ?', this)">🔊 Écouter</button>
+        </div>
+      </span>
+    </div>
+    <input class="ans-in" id="a1q4" type="text" placeholder="Il est… / Je suis disponible à…">
+    <div class="fb" id="a1q4-fb"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-row">
+    <div class="q-label">
+      <span class="q-num">5</span>
+      <span>
+        <div class="dlg-who">Réceptionniste</div>
+        <div class="dlg-line">Vous préférez faire du sport ou écouter de la musique ?
+          <button class="tts" onclick="speak('Vous préférez faire du sport ou écouter de la musique ?', this)">🔊 Écouter</button>
+        </div>
+      </span>
+    </div>
+    <input class="ans-in" id="a1q5" type="text" placeholder="Je préfère… / J'aime mieux…">
+    <div class="fb" id="a1q5-fb"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-v" onclick="checkAct1()">Vérifier ✓</button>
+    <button class="btn-r" onclick="resetAct1()">Recommencer 🔄</button>
+    <div class="score-disp" id="act1-score"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-nav" id="a1-prev" onclick="goPrev()" disabled>← Précédent</button>
+    <button class="btn-nav" id="a1-next" onclick="goNext()">Suivant →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACTIVITÉ 2 – VRAI OU FAUX
+════════════════════════════════════ -->
+<div class="act-panel" id="act2">
+  <div class="act-tag">🌍 Activité 2</div>
+  <h1 class="act-title">Vrai ou Faux ?</h1>
+  <p class="act-sub">Lisez les profils ci-dessous, puis indiquez si chaque affirmation est <strong>Vrai</strong> ou <strong>Faux</strong>.</p>
+
+  <!-- Reference profiles -->
+  <div class="ref-wrap">
+    <div class="ref-title">📋 Fiches de personnages</div>
+    <div class="profiles">
+      <div class="profile">
+        <div class="prof-hdr"><span class="prof-flag">🇧🇷</span><div><div class="prof-name">Lucas Oliveira</div><div class="prof-country">Brésil</div></div></div>
+        <div class="prof-det">
+          Âge : 24 ans &nbsp;|&nbsp; Né en : 2000<br>
+          Loisirs : la capoeira 🥋, le volleyball 🏐, la musique samba 🎵<br>
+          Routine : capoeira le <em>lundi et le jeudi</em>, volleyball le <em>week-end</em><br>
+          Aime : la plage 🏖, les films d'action<br>
+          N'aime pas : la lecture 📚
+        </div>
+      </div>
+      <div class="profile">
+        <div class="prof-hdr"><span class="prof-flag">🇲🇦</span><div><div class="prof-name">Yasmine El-Amin</div><div class="prof-country">Maroc</div></div></div>
+        <div class="prof-det">
+          Âge : 30 ans &nbsp;|&nbsp; Née en : 1995<br>
+          Loisirs : l'équitation 🐴, le tennis 🎾, cuisiner 🍳<br>
+          Routine : équitation le <em>mardi matin</em>, tennis le <em>vendredi soir</em><br>
+          Aime : la musique traditionnelle 🎶, le jardinage<br>
+          N'aime pas : le football ⚽
+        </div>
+      </div>
+      <div class="profile">
+        <div class="prof-hdr"><span class="prof-flag">🇰🇷</span><div><div class="prof-name">Ji-Ho Park</div><div class="prof-country">Corée du Sud</div></div></div>
+        <div class="prof-det">
+          Âge : 19 ans &nbsp;|&nbsp; Né en : 2005<br>
+          Loisirs : jeux vidéo 🎮, danse K-pop 💃, badminton 🏸<br>
+          Routine : jeux vidéo le <em>soir</em>, danse le <em>samedi</em><br>
+          Aime : la musique 🎵, les séries coréennes 📺<br>
+          N'aime pas : le camping 🏕
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-ttl">Affirmations — Vrai ou Faux ?</div>
+
+    <div class="vf-row" data-vf="vf1">
+      <div style="flex:1">
+        <div class="vf-txt">Lucas fait de la capoeira le week-end. <button class="tts" onclick="speak('Lucas fait de la capoeira le week-end.', this)">🔊</button></div>
+        <div class="fb" id="vf1-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf1',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf1',false,this)">Faux</button>
+      </div>
+    </div>
+
+    <div class="vf-row" data-vf="vf2">
+      <div style="flex:1">
+        <div class="vf-txt">Yasmine joue au tennis le vendredi soir. <button class="tts" onclick="speak('Yasmine joue au tennis le vendredi soir.', this)">🔊</button></div>
+        <div class="fb" id="vf2-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf2',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf2',false,this)">Faux</button>
+      </div>
+    </div>
+
+    <div class="vf-row" data-vf="vf3">
+      <div style="flex:1">
+        <div class="vf-txt">Ji-Ho aime faire du camping. <button class="tts" onclick="speak('Ji-Ho aime faire du camping.', this)">🔊</button></div>
+        <div class="fb" id="vf3-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf3',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf3',false,this)">Faux</button>
+      </div>
+    </div>
+
+    <div class="vf-row" data-vf="vf4">
+      <div style="flex:1">
+        <div class="vf-txt">Lucas joue au volleyball le week-end. <button class="tts" onclick="speak('Lucas joue au volleyball le week-end.', this)">🔊</button></div>
+        <div class="fb" id="vf4-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf4',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf4',false,this)">Faux</button>
+      </div>
+    </div>
+
+    <div class="vf-row" data-vf="vf5">
+      <div style="flex:1">
+        <div class="vf-txt">Yasmine préfère le football à l'équitation. <button class="tts" onclick="speak('Yasmine préfère le football à l\'équitation.', this)">🔊</button></div>
+        <div class="fb" id="vf5-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf5',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf5',false,this)">Faux</button>
+      </div>
+    </div>
+
+    <div class="vf-row" data-vf="vf6">
+      <div style="flex:1">
+        <div class="vf-txt">Ji-Ho fait de la danse le samedi. <button class="tts" onclick="speak('Ji-Ho fait de la danse le samedi.', this)">🔊</button></div>
+        <div class="fb" id="vf6-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf6',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf6',false,this)">Faux</button>
+      </div>
+    </div>
+
+    <div class="vf-row" data-vf="vf7">
+      <div style="flex:1">
+        <div class="vf-txt">Lucas est né en l'an deux mille. <button class="tts" onclick="speak('Lucas est né en l\'an deux mille.', this)">🔊</button></div>
+        <div class="fb" id="vf7-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf7',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf7',false,this)">Faux</button>
+      </div>
+    </div>
+
+    <div class="vf-row" data-vf="vf8">
+      <div style="flex:1">
+        <div class="vf-txt">Yasmine joue de la guitare. <button class="tts" onclick="speak('Yasmine joue de la guitare.', this)">🔊</button></div>
+        <div class="fb" id="vf8-fb"></div>
+      </div>
+      <div class="vf-btns">
+        <button class="vf-btn v-btn" data-ans="true" onclick="selVF('vf8',true,this)">Vrai</button>
+        <button class="vf-btn f-btn" data-ans="false" onclick="selVF('vf8',false,this)">Faux</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-v" onclick="checkAct2()">Vérifier ✓</button>
+    <button class="btn-r" onclick="resetAct2()">Recommencer 🔄</button>
+    <div class="score-disp" id="act2-score"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-nav" onclick="goPrev()">← Précédent</button>
+    <button class="btn-nav" onclick="goNext()">Suivant →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACTIVITÉ 3 – DÉTECTIVE !
+════════════════════════════════════ -->
+<div class="act-panel" id="act3">
+  <div class="act-tag">🔍 Activité 3</div>
+  <h1 class="act-title">Détective !</h1>
+  <p class="act-sub">Chaque phrase contient <strong>une erreur</strong> (grammaire ou vocabulaire). Trouvez le mot en rouge et écrivez la correction dans le champ.</p>
+
+  <div class="card">
+    <div class="card-ttl">Trouvez et corrigez l'erreur</div>
+
+    <div class="det-row">
+      <div class="det-sent">1. Je joue <span class="det-err">du</span> football avec mes amis le week-end.
+        <button class="tts" onclick="speak('Je joue du football avec mes amis le week-end.', this)">🔊</button>
+      </div>
+      <div class="corr-row">
+        <span class="corr-lbl">Correction :</span>
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">Je joue</span>
+        <input class="corr-in" id="d1" type="text" placeholder="du → ?">
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">football avec mes amis le week-end.</span>
+      </div>
+      <div class="fb" id="d1-fb"></div>
+    </div>
+
+    <div class="det-row">
+      <div class="det-sent">2. Ma sœur fait <span class="det-err">au</span> yoga le mardi soir.
+        <button class="tts" onclick="speak('Ma sœur fait au yoga le mardi soir.', this)">🔊</button>
+      </div>
+      <div class="corr-row">
+        <span class="corr-lbl">Correction :</span>
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">Ma sœur fait</span>
+        <input class="corr-in" id="d2" type="text" placeholder="au → ?">
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">yoga le mardi soir.</span>
+      </div>
+      <div class="fb" id="d2-fb"></div>
+    </div>
+
+    <div class="det-row">
+      <div class="det-sent">3. <span class="det-err">Quelles</span> heure est-il ?
+        <button class="tts" onclick="speak('Quelles heure est-il ?', this)">🔊</button>
+      </div>
+      <div class="corr-row">
+        <span class="corr-lbl">Correction :</span>
+        <input class="corr-in" id="d3" type="text" placeholder="Quelles → ?">
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">heure est-il ?</span>
+      </div>
+      <div class="fb" id="d3-fb"></div>
+    </div>
+
+    <div class="det-row">
+      <div class="det-sent">4. Il <span class="det-err">vende</span> des livres au marché le samedi.
+        <button class="tts" onclick="speak('Il vende des livres au marché le samedi.', this)">🔊</button>
+      </div>
+      <div class="corr-row">
+        <span class="corr-lbl">Correction :</span>
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">Il</span>
+        <input class="corr-in" id="d4" type="text" placeholder="vende → ?">
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">des livres au marché le samedi.</span>
+      </div>
+      <div class="fb" id="d4-fb"></div>
+    </div>
+
+    <div class="det-row">
+      <div class="det-sent">5. <span class="det-err">Quel</span> activités aimes-tu pratiquer le week-end ?
+        <button class="tts" onclick="speak('Quel activités aimes-tu pratiquer le week-end ?', this)">🔊</button>
+      </div>
+      <div class="corr-row">
+        <span class="corr-lbl">Correction :</span>
+        <input class="corr-in" id="d5" type="text" placeholder="Quel → ?">
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">activités aimes-tu pratiquer le week-end ?</span>
+      </div>
+      <div class="fb" id="d5-fb"></div>
+    </div>
+
+    <div class="det-row">
+      <div class="det-sent">6. Nous <span class="det-err">finissont</span> notre cours de français à dix-sept heures.
+        <button class="tts" onclick="speak('Nous finissont notre cours de français à dix-sept heures.', this)">🔊</button>
+      </div>
+      <div class="corr-row">
+        <span class="corr-lbl">Correction :</span>
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">Nous</span>
+        <input class="corr-in" id="d6" type="text" placeholder="finissont → ?">
+        <span style="font-family:'Source Serif 4',serif;font-size:.9rem">notre cours de français à dix-sept heures.</span>
+      </div>
+      <div class="fb" id="d6-fb"></div>
+    </div>
+
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-v" onclick="checkAct3()">Vérifier ✓</button>
+    <button class="btn-r" onclick="resetAct3()">Recommencer 🔄</button>
+    <div class="score-disp" id="act3-score"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-nav" onclick="goPrev()">← Précédent</button>
+    <button class="btn-nav" onclick="goNext()">Suivant →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACTIVITÉ 4 – POSER DES QUESTIONS
+════════════════════════════════════ -->
+<div class="act-panel" id="act4">
+  <div class="act-tag">❓ Activité 4</div>
+  <h1 class="act-title">Poser des questions</h1>
+  <p class="act-sub">Deux types de questions à pratiquer : les <strong>questions fermées</strong> (oui / non) avec <em>est-ce que</em>, et les <strong>questions ouvertes</strong> avec un mot interrogatif.</p>
+
+  <!-- Reference box -->
+  <div class="hint">
+    💡 <strong>Question fermée</strong> (oui/non) : <em>Est-ce que + sujet + verbe… ?</em> &nbsp;→&nbsp; <em>Est-ce que tu aimes le sport ?</em><br>
+    💡 <strong>Question ouverte</strong> : <em>Mot interrogatif + est-ce que + sujet + verbe… ?</em> &nbsp;→&nbsp; <em>Où est-ce que tu fais du sport ?</em><br>
+    💡 <strong>Devant une voyelle</strong> : <em>est-ce que</em> → <em>est-ce qu'</em> &nbsp;(ex : <em>Est-ce qu'il joue…</em>)
+  </div>
+
+  <!-- ── PART A ── -->
+  <div class="q-section-hdr">
+    <span class="q-section-badge">PARTIE A — Questions fermées</span>
+    <div class="q-section-line"></div>
+  </div>
+  <p style="font-family:'Source Serif 4',serif;font-size:.88rem;color:var(--g500);margin-bottom:16px">Transformez chaque affirmation en question fermée (oui/non) avec <strong>est-ce que</strong>.</p>
+
+  <!-- QF1 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px">
+    <div class="stmt-box">
+      <div class="stmt-lbl">Affirmation</div>
+      <div class="stmt-txt">Tu aimes faire du jogging le matin.
+        <button class="tts" onclick="speak('Tu aimes faire du jogging le matin.', this)">🔊 Écouter</button>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span class="q-num">1</span><span>Écrivez la question fermée :</span></div>
+    <input class="ans-in" id="qf1" type="text" placeholder="Est-ce que…">
+    <div class="fb" id="qf1-fb"></div>
+  </div>
+
+  <!-- QF2 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px">
+    <div class="stmt-box">
+      <div class="stmt-lbl">Affirmation</div>
+      <div class="stmt-txt">Il joue au tennis le vendredi soir.
+        <button class="tts" onclick="speak('Il joue au tennis le vendredi soir.', this)">🔊 Écouter</button>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span class="q-num">2</span><span>Écrivez la question fermée :</span></div>
+    <input class="ans-in" id="qf2" type="text" placeholder="Est-ce qu'…">
+    <div class="fb" id="qf2-fb"></div>
+  </div>
+
+  <!-- QF3 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px">
+    <div class="stmt-box">
+      <div class="stmt-lbl">Affirmation</div>
+      <div class="stmt-txt">Vous faites du ski en hiver.
+        <button class="tts" onclick="speak('Vous faites du ski en hiver.', this)">🔊 Écouter</button>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span class="q-num">3</span><span>Écrivez la question fermée :</span></div>
+    <input class="ans-in" id="qf3" type="text" placeholder="Est-ce que…">
+    <div class="fb" id="qf3-fb"></div>
+  </div>
+
+  <!-- QF4 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px">
+    <div class="stmt-box">
+      <div class="stmt-lbl">Affirmation</div>
+      <div class="stmt-txt">Elle écoute de la musique le soir.
+        <button class="tts" onclick="speak('Elle écoute de la musique le soir.', this)">🔊 Écouter</button>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span class="q-num">4</span><span>Écrivez la question fermée :</span></div>
+    <input class="ans-in" id="qf4" type="text" placeholder="Est-ce qu'…">
+    <div class="fb" id="qf4-fb"></div>
+  </div>
+
+  <!-- ── PART B ── -->
+  <div class="q-section-hdr" style="margin-top:28px">
+    <span class="q-section-badge">PARTIE B — Questions ouvertes</span>
+    <div class="q-section-line"></div>
+  </div>
+  <p style="font-family:'Source Serif 4',serif;font-size:.88rem;color:var(--g500);margin-bottom:16px">Lisez la situation et le mot-clé. <strong>① Cliquez</strong> sur le bon mot interrogatif, puis <strong>② écrivez</strong> la question complète.</p>
+
+  <!-- QO1 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px" id="qo1-card">
+    <div class="sit-card">
+      <div class="sit-icon">🏃</div>
+      <div class="sit-body">
+        <div class="sit-ctx">Situation : Ton ami fait du sport, mais tu ne sais pas où.</div>
+        <span class="sit-kw">🗺️ LIEU</span>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:6px"><span class="q-num">5</span><span>① Quel mot interrogatif utilisez-vous ?</span></div>
+    <div class="mot-btns" id="qo1-btns">
+      <button class="mot-btn" onclick="selMot('qo1','Qui',this)">Qui</button>
+      <button class="mot-btn" onclick="selMot('qo1','Où',this)">Où</button>
+      <button class="mot-btn" onclick="selMot('qo1','Quand',this)">Quand</button>
+      <button class="mot-btn" onclick="selMot('qo1','Pourquoi',this)">Pourquoi</button>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span>② Écrivez la question complète :</span></div>
+    <input class="ans-in" id="qo1" type="text" placeholder="Où est-ce que…">
+    <div class="fb" id="qo1-fb"></div>
+  </div>
+
+  <!-- QO2 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px" id="qo2-card">
+    <div class="sit-card">
+      <div class="sit-icon">🎸</div>
+      <div class="sit-body">
+        <div class="sit-ctx">Situation : Tu entends de la guitare dans un café. Tu veux savoir qui joue.</div>
+        <span class="sit-kw">👤 PERSONNE</span>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:6px"><span class="q-num">6</span><span>① Quel mot interrogatif utilisez-vous ?</span></div>
+    <div class="mot-btns" id="qo2-btns">
+      <button class="mot-btn" onclick="selMot('qo2','Qui',this)">Qui</button>
+      <button class="mot-btn" onclick="selMot('qo2','Combien',this)">Combien</button>
+      <button class="mot-btn" onclick="selMot('qo2','Comment',this)">Comment</button>
+      <button class="mot-btn" onclick="selMot('qo2','Quand',this)">Quand</button>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span>② Écrivez la question complète :</span></div>
+    <input class="ans-in" id="qo2" type="text" placeholder="Qui…">
+    <div class="fb" id="qo2-fb"></div>
+  </div>
+
+  <!-- QO3 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px" id="qo3-card">
+    <div class="sit-card">
+      <div class="sit-icon">🕐</div>
+      <div class="sit-body">
+        <div class="sit-ctx">Situation : Le cours de français commence bientôt. Tu veux savoir l'heure exacte.</div>
+        <span class="sit-kw">⏰ HEURE</span>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:6px"><span class="q-num">7</span><span>① Quel mot interrogatif utilisez-vous ?</span></div>
+    <div class="mot-btns" id="qo3-btns">
+      <button class="mot-btn" onclick="selMot('qo3','Pourquoi',this)">Pourquoi</button>
+      <button class="mot-btn" onclick="selMot('qo3','À quelle heure',this)">À quelle heure</button>
+      <button class="mot-btn" onclick="selMot('qo3','Combien',this)">Combien</button>
+      <button class="mot-btn" onclick="selMot('qo3','Où',this)">Où</button>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span>② Écrivez la question complète :</span></div>
+    <input class="ans-in" id="qo3" type="text" placeholder="À quelle heure est-ce que…">
+    <div class="fb" id="qo3-fb"></div>
+  </div>
+
+  <!-- QO4 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px" id="qo4-card">
+    <div class="sit-card">
+      <div class="sit-icon">🎾</div>
+      <div class="sit-body">
+        <div class="sit-ctx">Situation : Tu sais que Marie pratique un sport, mais tu ne sais pas lequel.</div>
+        <span class="sit-kw">🏅 SPORT</span>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:6px"><span class="q-num">8</span><span>① Quel mot interrogatif utilisez-vous ?</span></div>
+    <div class="mot-btns" id="qo4-btns">
+      <button class="mot-btn" onclick="selMot('qo4','Quand',this)">Quand</button>
+      <button class="mot-btn" onclick="selMot('qo4','Quel sport',this)">Quel sport</button>
+      <button class="mot-btn" onclick="selMot('qo4','Qui',this)">Qui</button>
+      <button class="mot-btn" onclick="selMot('qo4','Comment',this)">Comment</button>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span>② Écrivez la question complète :</span></div>
+    <input class="ans-in" id="qo4" type="text" placeholder="Quel sport est-ce que…">
+    <div class="fb" id="qo4-fb"></div>
+  </div>
+
+  <!-- QO5 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px" id="qo5-card">
+    <div class="sit-card">
+      <div class="sit-icon">📚</div>
+      <div class="sit-body">
+        <div class="sit-ctx">Situation : Tu veux savoir combien de livres ton ami lit chaque mois.</div>
+        <span class="sit-kw">🔢 QUANTITÉ</span>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:6px"><span class="q-num">9</span><span>① Quel mot interrogatif utilisez-vous ?</span></div>
+    <div class="mot-btns" id="qo5-btns">
+      <button class="mot-btn" onclick="selMot('qo5','Où',this)">Où</button>
+      <button class="mot-btn" onclick="selMot('qo5','Pourquoi',this)">Pourquoi</button>
+      <button class="mot-btn" onclick="selMot('qo5','Combien de',this)">Combien de</button>
+      <button class="mot-btn" onclick="selMot('qo5','Quand',this)">Quand</button>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span>② Écrivez la question complète :</span></div>
+    <input class="ans-in" id="qo5" type="text" placeholder="Combien de livres est-ce que…">
+    <div class="fb" id="qo5-fb"></div>
+  </div>
+
+  <!-- QO6 -->
+  <div class="card" style="padding:18px 20px;margin-bottom:14px" id="qo6-card">
+    <div class="sit-card">
+      <div class="sit-icon">🏊</div>
+      <div class="sit-body">
+        <div class="sit-ctx">Situation : Lucas va à la piscine chaque semaine. Tu veux comprendre sa motivation.</div>
+        <span class="sit-kw">🔍 RAISON</span>
+      </div>
+    </div>
+    <div class="q-label" style="margin-bottom:6px"><span class="q-num">10</span><span>① Quel mot interrogatif utilisez-vous ?</span></div>
+    <div class="mot-btns" id="qo6-btns">
+      <button class="mot-btn" onclick="selMot('qo6','Comment',this)">Comment</button>
+      <button class="mot-btn" onclick="selMot('qo6','Pourquoi',this)">Pourquoi</button>
+      <button class="mot-btn" onclick="selMot('qo6','Quand',this)">Quand</button>
+      <button class="mot-btn" onclick="selMot('qo6','Combien',this)">Combien</button>
+    </div>
+    <div class="q-label" style="margin-bottom:8px"><span>② Écrivez la question complète :</span></div>
+    <input class="ans-in" id="qo6" type="text" placeholder="Pourquoi est-ce que…">
+    <div class="fb" id="qo6-fb"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-v" onclick="checkAct4()">Vérifier ✓</button>
+    <button class="btn-r" onclick="resetAct4()">Recommencer 🔄</button>
+    <div class="score-disp" id="act4-score"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-nav" onclick="goPrev()">← Précédent</button>
+    <button class="btn-nav" onclick="goNext()">Suivant →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACTIVITÉ 5 – JOURNAL DE VOYAGE
+════════════════════════════════════ -->
+<div class="act-panel" id="act5">
+  <div class="act-tag">🗺️ Activité 5</div>
+  <h1 class="act-title">Journal de voyage</h1>
+  <p class="act-sub">Complétez le blog d'Amara avec les bons articles contractés et adjectifs interrogatifs. Choisissez dans les menus ou écrivez votre réponse.</p>
+
+  <div class="hint">
+    💡 <strong>Articles contractés :</strong> <em>de + le = du &nbsp;|&nbsp; de + la = de la &nbsp;|&nbsp; de + l' = de l' &nbsp;|&nbsp; de + les = des &nbsp;|&nbsp; à + le = au &nbsp;|&nbsp; à + les = aux</em><br>
+    💡 <strong>Quel / Quelle / Quels / Quelles :</strong> accordez avec le nom qui suit.
+  </div>
+
+  <div class="narrative">
+    <p>📔 <strong>Blog de voyage d'Amara – Séoul, Corée du Sud 🇰🇷</strong></p><br>
+    <p>Bonjour tout le monde ! Je m'appelle Amara et je visite Séoul cette semaine. C'est magnifique !</p><br>
+    <p>Le matin, je fais
+      <select class="gap-sel" id="g1">
+        <option value="">—</option>
+        <option value="du">du</option>
+        <option value="de la">de la</option>
+        <option value="de l'">de l'</option>
+        <option value="des">des</option>
+      </select>
+      vélo dans le parc. C'est super agréable ! 🚴</p>
+
+    <p>À midi, je joue
+      <select class="gap-sel" id="g2">
+        <option value="">—</option>
+        <option value="au">au</option>
+        <option value="à la">à la</option>
+        <option value="à l'">à l'</option>
+        <option value="aux">aux</option>
+      </select>
+      badminton avec des Coréens sympa. 🏸</p>
+
+    <p>L'après-midi, j'écoute
+      <select class="gap-sel" id="g3">
+        <option value="">—</option>
+        <option value="du">du</option>
+        <option value="de la">de la</option>
+        <option value="de l'">de l'</option>
+        <option value="des">des</option>
+      </select>
+      musique traditionnelle coréenne. 🎵</p>
+
+    <p>Le soir, je regarde
+      <select class="gap-sel" id="g4">
+        <option value="">—</option>
+        <option value="des">des</option>
+        <option value="les">les</option>
+        <option value="une">une</option>
+        <option value="du">du</option>
+      </select>
+      séries coréennes dans mon appartement. 📺</p><br>
+
+    <p>
+      <select class="gap-sel" id="g5">
+        <option value="">—</option>
+        <option value="Quel">Quel</option>
+        <option value="Quelle">Quelle</option>
+        <option value="Quels">Quels</option>
+        <option value="Quelles">Quelles</option>
+      </select>
+      heure est-il maintenant ? Il est
+      <input class="gap-in" id="g6" type="text" placeholder="ex : sept">
+      heures du soir. 🕖
+      <button class="tts" onclick="speak('Quelle heure est-il maintenant ?', this)">🔊</button>
+    </p>
+
+    <p>
+      <select class="gap-sel" id="g7">
+        <option value="">—</option>
+        <option value="Quel">Quel</option>
+        <option value="Quelle">Quelle</option>
+        <option value="Quels">Quels</option>
+        <option value="Quelles">Quelles</option>
+      </select>
+      activités préfères-tu faire à Séoul ?
+      <button class="tts" onclick="speak('Quelles activités préfères-tu faire à Séoul ?', this)">🔊</button>
+    </p><br>
+
+    <p>Demain, je fais
+      <select class="gap-sel" id="g8">
+        <option value="">—</option>
+        <option value="du">du</option>
+        <option value="de la">de la</option>
+        <option value="de l'">de l'</option>
+        <option value="des">des</option>
+      </select>
+      escalade dans les montagnes. 🧗</p>
+
+    <p>Je joue aussi
+      <select class="gap-sel" id="g9">
+        <option value="">—</option>
+        <option value="du">du</option>
+        <option value="de la">de la</option>
+        <option value="de l'">de l'</option>
+        <option value="aux">aux</option>
+      </select>
+      piano dans un café. Je suis né(e) en
+      <input class="gap-in" id="g10" type="text" placeholder="ex : deux mille…">
+      🎹</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-v" onclick="checkAct5()">Vérifier ✓</button>
+    <button class="btn-r" onclick="resetAct5()">Recommencer 🔄</button>
+    <div class="score-disp" id="act5-score"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-nav" onclick="goPrev()">← Précédent</button>
+    <button class="btn-nav" onclick="goNext()">Suivant →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACTIVITÉ 6 – PRODUCTION ÉCRITE
+════════════════════════════════════ -->
+<div class="act-panel" id="act6">
+  <div class="act-tag">✍️ Activité 6</div>
+  <h1 class="act-title">Production écrite</h1>
+  <p class="act-sub">Deux parties d'écriture. Ensuite, évaluez vous-même avec la grille interactive ci-dessous.</p>
+
+  <div class="card">
+    <div class="card-ttl">Partie A — Parlez de vous</div>
+    <div class="w-section">
+      <div class="w-lbl">Vos loisirs &amp; préférences</div>
+      <div class="w-prompt">Décrivez vos loisirs préférés. Utilisez : <em>je fais du / de la…, je joue au / de la…, j'aime…, j'adore…, je préfère…</em> Mentionnez aussi à quelle heure vous pratiquez ces activités.</div>
+      <textarea class="w-area" id="wa1" placeholder="Exemple : Le week-end, je fais du vélo dans le parc. J'adore jouer au tennis le samedi matin à neuf heures…"></textarea>
+    </div>
+    <div class="w-section">
+      <div class="w-lbl">Votre routine</div>
+      <div class="w-prompt">Décrivez votre routine. Utilisez les verbes réguliers : <em>je travaille, je finis, je vends…</em> et des expressions de temps : <em>le matin, le soir, le lundi…</em></div>
+      <textarea class="w-area" id="wa2" placeholder="Exemple : Le lundi, je travaille de neuf heures à dix-sept heures. Le soir, j'écoute de la musique…"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-ttl">Partie B — Présentez ce personnage</div>
+
+    <!-- ID Card -->
+    <div class="id-card">
+      <div class="id-ava">🇦🇷</div>
+      <div>
+        <div class="id-name">Rodrigo Fernandez</div>
+        <div class="id-det">
+          Nationalité : Argentine 🇦🇷 &nbsp;|&nbsp; Âge : 26 ans<br>
+          Né en : <strong>1998</strong> → mille neuf cent quatre-vingt-dix-huit<br>
+          Profession : professeur<br>
+          Loisirs : jouer au football ⚽, jouer de la guitare 🎸, regarder des films 🎬<br>
+          Goûts : il aime voyager ✈️, il adore la musique latine 🎵, il n'aime pas le froid ❄️<br>
+          Routine : le soir → il joue de la guitare &nbsp;|&nbsp; le week-end → il fait du football
+        </div>
+      </div>
+    </div>
+
+    <div class="w-section">
+      <div class="w-lbl">Écrivez un paragraphe sur Rodrigo</div>
+      <div class="w-prompt">Présentez Rodrigo : sa nationalité, son âge, son année de naissance (en toutes lettres !), ses loisirs (avec les bons verbes et articles), et ses goûts. Utilisez <em>il est…, il a…, il est né en…, il fait du…, il joue au…, il aime…</em></div>
+      <textarea class="w-area" id="wb1" placeholder="Exemple : Il s'appelle Rodrigo Fernandez. Il est argentin et il a vingt-six ans. Il est né en mille neuf cent quatre-vingt-dix-huit. Il joue au football le week-end…"></textarea>
+    </div>
+  </div>
+
+  <!-- Self-assessment rubric -->
+  <div class="rubric">
+    <div class="rub-ttl">✅ Auto-évaluation — Cliquez sur chaque critère que vous avez respecté</div>
+    <div class="rub-grid">
+      <div class="rub-tile" id="r1" onclick="toggleRub('r1')"><div class="rub-ico"></div><span>J'ai écrit mon prénom et ma nationalité.</span></div>
+      <div class="rub-tile" id="r2" onclick="toggleRub('r2')"><div class="rub-ico"></div><span>J'ai dit mon année de naissance correctement.</span></div>
+      <div class="rub-tile" id="r3" onclick="toggleRub('r3')"><div class="rub-ico"></div><span>J'ai mentionné 2+ loisirs avec <em>faire/jouer</em> + article.</span></div>
+      <div class="rub-tile" id="r4" onclick="toggleRub('r4')"><div class="rub-ico"></div><span>J'ai utilisé <em>j'aime, j'adore</em> ou <em>je préfère</em>.</span></div>
+      <div class="rub-tile" id="r5" onclick="toggleRub('r5')"><div class="rub-ico"></div><span>Mes phrases ont un sujet et un verbe conjugué.</span></div>
+      <div class="rub-tile" id="r6" onclick="toggleRub('r6')"><div class="rub-ico"></div><span>J'ai décrit la nationalité et l'âge de Rodrigo.</span></div>
+      <div class="rub-tile" id="r7" onclick="toggleRub('r7')"><div class="rub-ico"></div><span>J'ai écrit son année de naissance en français.</span></div>
+      <div class="rub-tile" id="r8" onclick="toggleRub('r8')"><div class="rub-ico"></div><span>J'ai décrit 2+ loisirs de Rodrigo avec les bons verbes.</span></div>
+      <div class="rub-tile" id="r9" onclick="toggleRub('r9')"><div class="rub-ico"></div><span>J'ai utilisé <em>il aime</em> ou <em>il préfère</em> pour ses goûts.</span></div>
+      <div class="rub-tile" id="r10" onclick="toggleRub('r10')"><div class="rub-ico"></div><span>J'ai vérifié l'accord des verbes avec <em>il/elle</em>.</span></div>
+    </div>
+    <div class="rub-score-row">
+      <div class="rub-num" id="rub-num">0 / 10</div>
+      <div class="rub-bar-wrap"><div class="rub-bar" id="rub-bar"></div></div>
+    </div>
+    <div class="rub-msg" id="rub-msg">Cochez les critères ci-dessus pour évaluer votre travail !</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-nav" onclick="goPrev()">← Précédent</button>
+    <button class="btn-nav" disabled>Fin 🎉</button>
+  </div>
+</div>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <strong>ORATAUR</strong> &nbsp;·&nbsp; French A1 &nbsp;·&nbsp; Semaine 3 — Cours 4 &amp; 5<br>
+  Devoir interactif — à compléter et soumettre via Microsoft Teams
+</footer>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+'use strict';
+
+/* ── TTS ── */
+const ttsOK = 'speechSynthesis' in window;
+if (!ttsOK) document.getElementById('tts-notice').style.display = 'inline-block';
+if (!ttsOK) document.querySelectorAll('.tts').forEach(b => b.classList.add('off'));
+
+function speak(txt, btn) {
+  if (!ttsOK) return;
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.tts.playing').forEach(b => b.classList.remove('playing'));
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'fr-FR'; u.rate = 0.88;
+  const setV = () => {
+    const vs = window.speechSynthesis.getVoices();
+    const fv = vs.find(v => v.lang === 'fr-FR') || vs.find(v => v.lang.startsWith('fr'));
+    if (fv) u.voice = fv;
+  };
+  setV();
+  if (!window.speechSynthesis.getVoices().length) window.speechSynthesis.onvoiceschanged = setV;
+  if (btn) btn.classList.add('playing');
+  u.onend = u.onerror = () => { if (btn) btn.classList.remove('playing'); };
+  window.speechSynthesis.speak(u);
+}
+
+/* ── TABS ── */
+const PANELS = ['act1','act2','act3','act4','act5','act6'];
+let curIdx = 0;
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.act-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  curIdx = PANELS.indexOf(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goNext() {
+  if (curIdx < PANELS.length - 1) {
+    const nextId = PANELS[curIdx + 1];
+    const nextBtn = document.querySelector(`[data-panel="${nextId}"]`);
+    switchTab(nextId, nextBtn);
+  }
+}
+function goPrev() {
+  if (curIdx > 0) {
+    const prevId = PANELS[curIdx - 1];
+    const prevBtn = document.querySelector(`[data-panel="${prevId}"]`);
+    switchTab(prevId, prevBtn);
+  }
+}
+
+/* ── GLOBAL SCORE ── */
+const scores = {};
+function updateGlobal() {
+  let tot = 0, mx = 0;
+  for (const k in scores) { tot += scores[k].s; mx += scores[k].m; }
+  document.getElementById('global-score').textContent = tot + ' / ' + mx;
+  const pct = mx > 0 ? Math.round(tot / mx * 100) : 0;
+  document.getElementById('global-bar').style.width = pct + '%';
+}
+function markDone(id) {
+  const b = document.querySelector(`[data-panel="${id}"]`);
+  if (b) b.classList.add('done');
+}
+
+/* ══════════════════════════
+   ACTIVITÉ 1 – EN SITUATION
+══════════════════════════ */
+function checkAct1() {
+  const qs = [
+    { id: 'a1q1', keys: ['chen wei', "m'appelle", 'appelle', 'wei'] },
+    { id: 'a1q2', keys: ['1996', 'mille neuf', 'quatre-vingt-seize', 'seize'] },
+    { id: 'a1q3', keys: ['yoga', 'tennis', 'musique', 'vélo', 'loisir'] },
+    { id: 'a1q4', keys: ['heure', 'neuf', '9', 'disponible', 'matin', ':'] },
+    { id: 'a1q5', keys: ['préfère', 'aime', 'adore', 'mieux', 'sport', 'musique'] }
+  ];
+  let sc = 0;
+  qs.forEach(({ id, keys }) => {
+    const inp = document.getElementById(id);
+    const fb = document.getElementById(id + '-fb');
+    const val = inp.value.trim().toLowerCase();
+    if (!val) { inp.classList.remove('ok','bad'); fb.className='fb'; fb.textContent=''; return; }
+    const ok = keys.some(k => val.includes(k.toLowerCase()));
+    inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    if (ok) { sc++; fb.className='fb ok'; fb.textContent='✓ Bien joué !'; }
+    else { fb.className='fb bad'; fb.textContent='↗ Pensez aux informations de votre carte de personnage.'; }
+  });
+  const sd = document.getElementById('act1-score');
+  sd.style.display = 'block';
+  sd.textContent = 'Score : ' + sc + ' / 5';
+  scores['act1'] = { s: sc, m: 5 };
+  updateGlobal();
+  if (sc === 5) markDone('act1');
+}
+function resetAct1() {
+  ['a1q1','a1q2','a1q3','a1q4','a1q5'].forEach(id => {
+    const i = document.getElementById(id);
+    i.value = ''; i.classList.remove('ok','bad');
+    const fb = document.getElementById(id+'-fb'); fb.className='fb'; fb.textContent='';
+  });
+  document.getElementById('act1-score').style.display = 'none';
+}
+
+/* ══════════════════════════
+   ACTIVITÉ 2 – VRAI OU FAUX
+══════════════════════════ */
+const VF_ANS = { vf1:false, vf2:true, vf3:false, vf4:true, vf5:false, vf6:true, vf7:true, vf8:false };
+const VF_EXP = {
+  vf1:'Lucas fait de la capoeira le lundi et le jeudi — pas le week-end.',
+  vf2:'Oui ! Yasmine joue au tennis le vendredi soir.',
+  vf3:'Ji-Ho n\'aime pas du tout le camping !',
+  vf4:'Oui ! Lucas joue au volleyball le week-end avec ses amis.',
+  vf5:'Non ! Yasmine n\'aime pas le football — elle préfère l\'équitation.',
+  vf6:'Oui ! Ji-Ho fait de la danse le samedi.',
+  vf7:'Oui ! Lucas est né en l\'an deux mille (2000).',
+  vf8:'Non ! Yasmine écoute de la musique traditionnelle mais ne joue pas de la guitare.'
+};
+
+function selVF(id, val, btn) {
+  const row = document.querySelector(`[data-vf="${id}"]`);
+  row.querySelectorAll('.vf-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  btn.dataset.chosen = String(val);
+}
+
+function checkAct2() {
+  let sc = 0;
+  for (let i = 1; i <= 8; i++) {
+    const id = 'vf' + i;
+    const row = document.querySelector(`[data-vf="${id}"]`);
+    const sel = row.querySelector('.vf-btn.sel');
+    const fb = document.getElementById(id + '-fb');
+    if (!sel) continue;
+    const chosen = sel.dataset.chosen === 'true';
+    const correct = VF_ANS[id];
+    if (chosen === correct) {
+      sc++;
+      row.classList.add('row-ok'); row.classList.remove('row-bad');
+      fb.className = 'fb ok'; fb.textContent = '✓ ' + VF_EXP[id];
+    } else {
+      row.classList.add('row-bad'); row.classList.remove('row-ok');
+      fb.className = 'fb bad'; fb.textContent = '✗ ' + VF_EXP[id];
+    }
+  }
+  const sd = document.getElementById('act2-score');
+  sd.style.display = 'block'; sd.textContent = 'Score : ' + sc + ' / 8';
+  scores['act2'] = { s: sc, m: 8 }; updateGlobal();
+  if (sc === 8) markDone('act2');
+}
+function resetAct2() {
+  for (let i = 1; i <= 8; i++) {
+    const id = 'vf' + i;
+    const row = document.querySelector(`[data-vf="${id}"]`);
+    row.classList.remove('row-ok','row-bad');
+    row.querySelectorAll('.vf-btn').forEach(b => { b.classList.remove('sel'); delete b.dataset.chosen; });
+    const fb = document.getElementById(id + '-fb'); fb.className = 'fb'; fb.textContent = '';
+  }
+  document.getElementById('act2-score').style.display = 'none';
+}
+
+/* ══════════════════════════
+   ACTIVITÉ 3 – DÉTECTIVE
+══════════════════════════ */
+const DET = [
+  { id:'d1', correct:'au', hint:'Jouer + au + masculin singulier (sport avec match).' },
+  { id:'d2', correct:'du', hint:'Faire + du + masculin singulier (activité).' },
+  { id:'d3', correct:'Quelle', hint:'Heure est féminin singulier → Quelle.' },
+  { id:'d4', correct:'vend', hint:'Verbe vendre, 3ᵉ personne singulier → il vend (sans -e).' },
+  { id:'d5', correct:'Quelles', hint:'Activités est féminin pluriel → Quelles.' },
+  { id:'d6', correct:'finissons', hint:'Verbe finir (-IR), 1ʳᵉ personne pluriel → nous finissons.' }
+];
+function checkAct3() {
+  let sc = 0;
+  DET.forEach(({ id, correct, hint }) => {
+    const inp = document.getElementById(id);
+    const fb = document.getElementById(id + '-fb');
+    const val = inp.value.trim();
+    if (!val) return;
+    const ok = val.toLowerCase() === correct.toLowerCase();
+    inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    if (ok) { sc++; fb.className='fb ok'; fb.textContent='✓ Correct !'; }
+    else { fb.className='fb bad'; fb.textContent=`✗ Réponse : "${correct}" — ${hint}`; }
+  });
+  const sd = document.getElementById('act3-score');
+  sd.style.display = 'block'; sd.textContent = 'Score : ' + sc + ' / 6';
+  scores['act3'] = { s: sc, m: 6 }; updateGlobal();
+  if (sc === 6) markDone('act3');
+}
+function resetAct3() {
+  DET.forEach(({ id }) => {
+    const inp = document.getElementById(id);
+    inp.value = ''; inp.classList.remove('ok','bad');
+    const fb = document.getElementById(id+'-fb'); fb.className='fb'; fb.textContent='';
+  });
+  document.getElementById('act3-score').style.display = 'none';
+}
+
+/* ══════════════════════════
+   ACTIVITÉ 4 – QUESTIONS
+══════════════════════════ */
+const motSelections = {}; // qo1 → 'Où', etc.
+
+function selMot(qid, mot, btn) {
+  // Deselect all in group
+  document.querySelectorAll(`#${qid}-btns .mot-btn`).forEach(b => {
+    b.classList.remove('mot-selected','mot-ok','mot-bad');
+  });
+  btn.classList.add('mot-selected');
+  motSelections[qid] = mot;
+}
+
+// Part A — closed questions: check for "est-ce que" or "est-ce qu'" + key content
+const QF_CHECKS = [
+  { id:'qf1', must:['est-ce que','est-ce qu'], keys:['jogging','tu aimes','tu fais'], hint:'Est-ce que tu aimes faire du jogging le matin ?' },
+  { id:'qf2', must:['est-ce que','est-ce qu'], keys:['joue','tennis','vendredi'], hint:"Est-ce qu'il joue au tennis le vendredi soir ?" },
+  { id:'qf3', must:['est-ce que','est-ce qu'], keys:['ski','hiver','vous faites'], hint:'Est-ce que vous faites du ski en hiver ?' },
+  { id:'qf4', must:['est-ce que','est-ce qu'], keys:['musique','soir','écoute'], hint:"Est-ce qu'elle écoute de la musique le soir ?" }
+];
+
+// Part B — open questions: correct mot + question written
+const QO_CORRECT = {
+  qo1: { mot:'Où',          keys:['où','sport','fait','est-ce que'], hint:"Où est-ce qu'il fait du sport ?" },
+  qo2: { mot:'Qui',         keys:['qui','joue','guitare'],           hint:'Qui joue de la guitare ?' },
+  qo3: { mot:'À quelle heure', keys:['heure','cours','commence','est-ce que'], hint:'À quelle heure est-ce que le cours commence ?' },
+  qo4: { mot:'Quel sport',  keys:['quel sport','marie','pratique','est-ce que'], hint:'Quel sport est-ce que Marie pratique ?' },
+  qo5: { mot:'Combien de',  keys:['combien','livres','lis','est-ce que'], hint:'Combien de livres est-ce que tu lis par mois ?' },
+  qo6: { mot:'Pourquoi',    keys:['pourquoi','lucas','piscine','est-ce que'], hint:'Pourquoi est-ce que Lucas va à la piscine ?' }
+};
+
+function checkAct4() {
+  let sc = 0;
+
+  // Part A
+  QF_CHECKS.forEach(({ id, must, keys, hint }) => {
+    const inp = document.getElementById(id);
+    const fb  = document.getElementById(id + '-fb');
+    const val = inp.value.trim().toLowerCase();
+    if (!val) { inp.classList.remove('ok','bad'); fb.className='fb'; fb.textContent=''; return; }
+    const hasEstCeQue = must.some(m => val.includes(m));
+    const hasContent  = keys.some(k => val.includes(k.toLowerCase()));
+    const ok = hasEstCeQue && hasContent;
+    inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    if (ok) { sc++; fb.className='fb ok'; fb.textContent='✓ Parfait !'; }
+    else {
+      fb.className='fb bad';
+      fb.textContent = !hasEstCeQue
+        ? `✗ N'oubliez pas "est-ce que" ! Exemple : ${hint}`
+        : `✗ Vérifiez le contenu. Exemple : ${hint}`;
+    }
+  });
+
+  // Part B
+  Object.entries(QO_CORRECT).forEach(([qid, { mot, keys, hint }]) => {
+    const inp = document.getElementById(qid);
+    const fb  = document.getElementById(qid + '-fb');
+    const val = inp.value.trim().toLowerCase();
+    const chosen = motSelections[qid] || '';
+
+    // Style the mot button
+    document.querySelectorAll(`#${qid}-btns .mot-btn`).forEach(b => {
+      b.classList.remove('mot-ok','mot-bad','mot-selected');
+      if (b.textContent.trim() === mot) b.classList.add(chosen === mot ? 'mot-ok' : 'mot-btn');
+      if (b.textContent.trim() === chosen && chosen !== mot) b.classList.add('mot-bad');
+      if (b.textContent.trim() === mot) b.classList.add('mot-ok');
+    });
+
+    if (!chosen && !val) return;
+    const motOk  = chosen === mot;
+    const textOk = val.length > 4 && keys.some(k => val.includes(k.toLowerCase()));
+    const ok = motOk && textOk;
+    if (inp.value.trim()) {
+      inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    }
+    if (ok) {
+      sc++;
+      fb.className='fb ok'; fb.textContent='✓ Excellent !';
+    } else {
+      fb.className='fb bad';
+      fb.textContent = !motOk
+        ? `✗ Mot interrogatif incorrect. Utilisez "${mot}". Exemple : ${hint}`
+        : `✗ Révisez votre question. Exemple : ${hint}`;
+    }
+  });
+
+  const sd = document.getElementById('act4-score');
+  sd.style.display = 'block'; sd.textContent = 'Score : ' + sc + ' / 10';
+  scores['act4'] = { s: sc, m: 10 }; updateGlobal();
+  if (sc === 10) markDone('act4');
+}
+
+function resetAct4() {
+  QF_CHECKS.forEach(({ id }) => {
+    const inp = document.getElementById(id);
+    inp.value = ''; inp.classList.remove('ok','bad');
+    const fb = document.getElementById(id+'-fb'); fb.className='fb'; fb.textContent='';
+  });
+  Object.keys(QO_CORRECT).forEach(qid => {
+    const inp = document.getElementById(qid);
+    inp.value = ''; inp.classList.remove('ok','bad');
+    const fb = document.getElementById(qid+'-fb'); fb.className='fb'; fb.textContent='';
+    document.querySelectorAll(`#${qid}-btns .mot-btn`).forEach(b =>
+      b.classList.remove('mot-selected','mot-ok','mot-bad'));
+    delete motSelections[qid];
+  });
+  document.getElementById('act4-score').style.display = 'none';
+}
+
+/* ══════════════════════════
+   ACTIVITÉ 5 – JOURNAL
+══════════════════════════ */
+const G_ANS = { g1:'du', g2:'au', g3:'de la', g4:'des', g5:'Quelle', g7:'Quelles', g8:"de l'", g9:'du' };
+function checkAct5() {
+  let sc = 0;
+  Object.entries(G_ANS).forEach(([id, correct]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const ok = el.value === correct;
+    el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok);
+    if (ok) sc++;
+  });
+  ['g6','g10'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const ok = el.value.trim().length > 0;
+    el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok);
+    if (ok) sc++;
+  });
+  const sd = document.getElementById('act5-score');
+  sd.style.display = 'block'; sd.textContent = 'Score : ' + sc + ' / 10';
+  scores['act5'] = { s: sc, m: 10 }; updateGlobal();
+  if (sc === 10) markDone('act5');
+}
+function resetAct5() {
+  [...Object.keys(G_ANS), 'g6','g10'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === 'SELECT') el.value = '';
+    else el.value = '';
+    el.classList.remove('ok','bad');
+  });
+  document.getElementById('act5-score').style.display = 'none';
+}
+
+/* ══════════════════════════
+   ACTIVITÉ 6 – RUBRIC
+══════════════════════════ */
+const RUB_MSGS = [
+  'Cochez les critères ci-dessus pour évaluer votre travail !',
+  'Bon début ! Continue à compléter tes textes. 💪',
+  'Continue d\'essayer ! Tu vas y arriver ! 💪',
+  'Bien ! Tu progresses. Relis tes phrases. 📖',
+  'Bien ! La moitié du chemin est faite ! 😊',
+  'C\'est bien ! Vérifie encore les articles et verbes. 🔍',
+  'Très bien ! Tu maîtrises de plus en plus ! 🌟',
+  'Très bien ! Presque parfait ! 🌟',
+  'Excellent ! Encore un petit effort ! ⭐',
+  'Excellent travail ! Tu es presque parfait ! 🏆',
+  'Parfait ! 10/10 — Bravo, champion(ne) ! 🎉'
+];
+function toggleRub(id) {
+  document.getElementById(id).classList.toggle('chked');
+  const chk = document.querySelectorAll('.rub-tile.chked').length;
+  document.getElementById('rub-num').textContent = chk + ' / 10';
+  document.getElementById('rub-bar').style.width = (chk * 10) + '%';
+  document.getElementById('rub-msg').textContent = RUB_MSGS[chk];
+  scores['act6'] = { s: chk, m: 10 }; updateGlobal();
+  if (chk === 10) markDone('act6');
+}
+</script>
+</body>
+</html>
